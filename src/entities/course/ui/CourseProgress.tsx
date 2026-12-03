@@ -1,22 +1,17 @@
-import { useOptimistic, useState, useTransition } from "react";
+import {  useState } from "react";
 import { CheckCircle, CheckCircle2 } from "lucide-react";
 
-import type { CourseDetails, Module } from "../../Data/courses";
-import api from "../../api/client";
-import {
-  useMutation,
-  useQueryClient,
-  useSuspenseQuery,
-} from "@tanstack/react-query";
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { toggleModuleOptimistic, toggleModuleThunk } from "@/store/slices/coursesSilice";
+import type { Module } from "../model/types";
+
+import { useAppDispatch, useAppSelector } from "@/shared/model/redux";
+import { toggleModuleOptimistic, toggleModuleThunk } from "@/entities/course/model/coursesSilice";
 
 
 interface CourseProgressProps {
   courseId: string;
 }
 
-export default function CourseProgress({ courseId }: CourseProgressProps) {
+export function CourseProgress({ courseId }: CourseProgressProps) {
   const dispatch = useAppDispatch();
   const [pendingModule, setPendingModule] = useState<string | null>(null);
 

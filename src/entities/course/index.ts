@@ -1,0 +1,1 @@
+export type { CourseDetails, Module } from "./model/types";

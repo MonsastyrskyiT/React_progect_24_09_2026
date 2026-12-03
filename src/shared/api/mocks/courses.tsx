@@ -1,16 +1,4 @@
-export interface CourseDetails {
-  id: string;
-  title: string;
-  description: string;
-  teacher: string;
-  modules: Module[];
-  completedModules: number;
-}
-
-export interface Module {
-  name: string;
-  isCompleted: boolean;
-}
+import type {CourseDetails} from "@/entities/course";
 
 export const courseDetailsData: CourseDetails[] = [
   {

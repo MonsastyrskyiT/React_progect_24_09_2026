@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import "@/App.css";
 import CourseCard from "@/components/CourseProgress/CourseCard";
-import Section from "@/components/Section";
+import Section from "@/shared/ui/Section";
 import ProfileEditor from "@/components/ProfileEditor";
-import { courseDetailsData, type CourseDetails } from "@/Data/courses";
+import { courseDetailsData, type CourseDetails } from "@/shared/api/mocks/courses";
 import FocusTimer from "@/components/FocusTimer";
 import CourseProgressWrapper from "@/components/CourseProgress/CourseProgressWrapper";
-import api from "@/api/client";
-import { fetchCoursesThunk, selectCourse } from "@/store/slices/coursesSilice";
+import api from "@/shared/api/client";
+import { fetchCoursesThunk, selectCourse } from "@/entities/course/model/coursesSilice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
 
@@ -52,6 +52,10 @@ const coursesContent =
   );
 
   
+  function handleProfileUpdate(event: ReactMouseEvent<HTMLButtonElement>): void {
+    throw new Error("Function not implemented.");
+  }
+
   return (
     <div>
       
@@ -80,7 +84,7 @@ const coursesContent =
 
       <Section title="My Courses">
         
-        <div className="flex flex-wrap">{courseContent}</div>
+        <div className="flex flex-wrap">{coursesContent}</div>
         
 
         <p>
@@ -92,7 +96,9 @@ const coursesContent =
               <CourseCard
                 key={course.id}
                 title={course.title}
-                onSelect={() => setSelectedCourseId(course.id)}
+                onSelect={() => dispatch(selectCourse(course.id))}
+                completedModules={0}
+                modules={[]}
               />
             ))
           ) : (

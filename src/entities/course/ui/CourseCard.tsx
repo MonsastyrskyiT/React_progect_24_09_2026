@@ -1,4 +1,4 @@
-import { type Module } from "@/Data/courses";
+import { type Module } from "../model/types";
 
 interface CourseCardProps {
   title: string;
@@ -7,7 +7,7 @@ interface CourseCardProps {
   onSelect: () => void;
 }
 
-export default function CourseCard({
+export function CourseCard({
   title,
   completedModules,
   modules,

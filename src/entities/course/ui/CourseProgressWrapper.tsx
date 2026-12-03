@@ -1,13 +1,13 @@
 import { useState, useEffect, Suspense } from "react";
 
-import CourseProgress from "./CourseProgress";
-import CourseProgressSkeleton from "./CourseProgressSkeleton";
+import {CourseProgress} from "./CourseProgress";
+import {CourseProgressSkeleton} from "./CourseProgressSkeleton";
 
 interface CourseProgressWrapperProps {
   id: string | null;
 }
 
-export default function CourseProgressWrapper({
+export function CourseProgressWrapper({
   id,
 }: CourseProgressWrapperProps) {
   if (!id) {

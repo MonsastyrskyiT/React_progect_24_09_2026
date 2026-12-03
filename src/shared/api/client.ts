@@ -2,22 +2,10 @@ import axios from "axios";
 
 const baseURL = "http://localhost:3001";
 
-// export const api = axios.create({
-//   baseURL: baseURL,
-// });
-
 const api = axios.create({
   baseURL: baseURL,
   withCredentials: true,
 });
-
-// api.interceptors.request.use((config) => {
-//   const accessToken = localStorage.getItem("accessToken");
-//   if (accessToken) {
-//     config.headers.Authorization = `Bearer ${accessToken}`;
-//   }
-//   return config;
-// });
 
 api.interceptors.response.use(
   (response) => {
@@ -37,7 +25,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

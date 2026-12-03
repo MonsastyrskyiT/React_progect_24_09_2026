@@ -1,4 +1,4 @@
-export default function CourseProgressSkeleton() {
+export function CourseProgressSkeleton() {
 return (
     <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 w-full max-w-sm animate-pulse">
       {/* Заголовок */}

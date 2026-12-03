@@ -1,6 +1,6 @@
-import { useAppSelector } from "@/store/hooks";
+import { useAppSelector } from "@/shared/model/redux";
 
-export default function ModulesLeft() {
+export  function ModulesLeft() {
   const remainingModules = useAppSelector((state) =>
     state.courses.items.reduce(
       (total, course) =>

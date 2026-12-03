@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router";
 import ThemeSwitch from "./ThemeSwitch";
-import ModulesLeft from "./ModulesLeft";
+import ModulesLeft from "../entities/course/ui/ModulesLeft";
 
 export default function Header() {
   return (

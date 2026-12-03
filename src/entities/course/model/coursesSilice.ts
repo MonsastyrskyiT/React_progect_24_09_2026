@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { CourseDetails } from "@/Data/courses";
-import api from "@/api/client";
+import type { CourseDetails } from "./types";
+import {courseApi} from "../api/courseApi";
+
 
 interface CoursesState {
   items: CourseDetails[];
@@ -20,10 +21,8 @@ const initialState: CoursesState = {
 
 export const fetchCoursesThunk = createAsyncThunk(
   "courses/fetchAll",
-  async () => {
-    const response = await api.get<CourseDetails[]>("/api/courses");
-    return response.data;
-  },
+   courseApi.getAll
+  
 );
 
 export const toggleModuleThunk = createAsyncThunk(
@@ -35,8 +34,8 @@ export const toggleModuleThunk = createAsyncThunk(
     courseId: string;
     moduleName: string;
   }) => {
-    await api.patch(`api/courses/${courseId}/toggle-module`, { moduleName });
-    return { courseId, moduleName };
+     
+    return await courseApi.toggleModule( courseId, moduleName );
   },
 );
 
