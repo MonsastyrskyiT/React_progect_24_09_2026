@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 interface Profile {
   name: string;
   specialty: string;
@@ -90,26 +88,12 @@ const styles = {
   },
 };
 
-export default function ProfileEditor() {
-  const [profile, setProfile] = useState<Profile>({
-    name: "Ваше Ім'я",
-    specialty: 'React Developer',
-    isOnline: true,
-  });
+interface ProfileEditorProps {
+  profile: Profile;
+  onChange: (changes: Partial<Profile>) => void;
+}
 
-
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setProfile({ ...profile, name: e.target.value });
-  };
-
-  const handleSpecialtyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setProfile({ ...profile, specialty: e.target.value });
-  };
-
-  const handleOnlineChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setProfile({ ...profile, isOnline: e.target.checked });
-  };
-
+export default function ProfileEditor({ profile, onChange }: ProfileEditorProps) {
   return (
     <div style={styles.container}>
       <div style={styles.column}>
@@ -120,7 +104,7 @@ export default function ProfileEditor() {
               type="text"
               style={styles.input}
               value={profile.name}
-              onChange={handleNameChange}
+              onChange={(event) => onChange({ name: event.target.value })}
             />
           </label>
 
@@ -130,7 +114,7 @@ export default function ProfileEditor() {
               type="text"
               style={styles.input}
               value={profile.specialty}
-              onChange={handleSpecialtyChange}
+              onChange={(event) => onChange({ specialty: event.target.value })}
             />
           </label>
 
@@ -138,7 +122,7 @@ export default function ProfileEditor() {
             <input
               type="checkbox"
               checked={profile.isOnline}
-              onChange={handleOnlineChange}
+              onChange={(event) => onChange({ isOnline: event.target.checked })}
             />
             Онлайн
           </label>
@@ -160,7 +144,7 @@ export default function ProfileEditor() {
                   color: profile.isOnline ? '#0f766e' : '#64748b',
                 }}
               >
-                {profile.isOnline ? 'Онлайн' : 'Не онлайн'}
+                {profile.isOnline ? 'Онлайн' : 'Офлайн'}
               </span>
             </h3>
             <p style={styles.specialty}>{profile.specialty}</p>

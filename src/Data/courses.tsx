@@ -4,12 +4,15 @@ export interface CourseDetails {
   description: string;
   teacher: string;
   modules: Module[];
-  completedModules: number;
 }
 
 export interface Module {
   name: string;
   isCompleted: boolean;
+}
+
+export function countCompletedModules(modules: Module[]): number {
+  return modules.filter((module) => module.isCompleted).length;
 }
 
 export const courseDetailsData: CourseDetails[] = [
@@ -25,7 +28,6 @@ export const courseDetailsData: CourseDetails[] = [
       { name: "Системи розкладки: Flexbox та Grid", isCompleted: true },
       { name: "Адаптивний та мобільний дизайн", isCompleted: true }
     ],
-    completedModules: 5
   },
   {
     id: "c2",
@@ -39,7 +41,6 @@ export const courseDetailsData: CourseDetails[] = [
       { name: "Робота з мережею (Fetch API)", isCompleted: true },
       { name: "Маніпуляції з DOM-деревом", isCompleted: true }
     ],
-    completedModules: 5
   },
   {
     id: "c3",
@@ -53,7 +54,6 @@ export const courseDetailsData: CourseDetails[] = [
       { name: "Робота з формами", isCompleted: false },
       { name: "Маршрутизація", isCompleted: false }
     ],
-    completedModules: 2
   },
   {
     id: "c4",
@@ -67,7 +67,6 @@ export const courseDetailsData: CourseDetails[] = [
       { name: "Шаблони класів та функцій", isCompleted: false },
       { name: "Алгоритми та структури даних STL", isCompleted: false }
     ],
-    completedModules: 0
   },
   {
     id: "c5",
@@ -81,6 +80,5 @@ export const courseDetailsData: CourseDetails[] = [
       { name: "Аутентифікація користувачів", isCompleted: false },
       { name: "Деплой та оптимізація продуктивності", isCompleted: false }
     ],
-    completedModules: 3
   }
 ];

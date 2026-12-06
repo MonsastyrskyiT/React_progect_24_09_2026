@@ -1,30 +1,27 @@
-import clsx from "clsx";
-import { useState } from "react";
+import clsx from 'clsx';
+import { countCompletedModules, type CourseDetails } from '../Data/courses';
+
 interface CourseCardProps {
-    title: string;
-    // teacher: string;
-    // credits?: number;
-    // isActive: boolean;
-    // completedLessons: number;
-    // totalLessons: number;
-    // isSelected: boolean;
-    onSelect: () => void;
+  course: CourseDetails;
+  isSelected: boolean;
+  onSelect: () => void;
 }
 
-export default function CourseCard({
-    title,
-    // teacher,
-    // credits = 0,
-    // isActive,
-    // completedLessons,
-    // totalLessons,
-    // isSelected,
-    onSelect,
-} : CourseCardProps) {
-
-    return (
-        <div className="p-5 m-2 rounded-lg border-2 shadow-sm transition-all hover:shadow-md w-72">
-      <h2 className="text-xl font-bold ⬜ text-gray-800">{title}</h2>
-    </div>
-    )
+export default function CourseCard({ course, isSelected, onSelect }: CourseCardProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={isSelected}
+      onClick={onSelect}
+      className={clsx(
+        'rounded-lg border-2 p-4 text-left shadow-sm hover:shadow-md',
+        isSelected ? 'border-blue-700 bg-blue-50' : 'border-gray-300 bg-white',
+      )}
+    >
+      <span className="block text-xl font-bold">{course.title}</span>
+      <span className="text-sm">
+        Прогрес: {countCompletedModules(course.modules)} / {course.modules.length}
+      </span>
+    </button>
+  );
 }
