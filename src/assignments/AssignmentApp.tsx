@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import App from '../App';
+import AboutPage from './AboutPage';
 import BookPage from './BookPage';
 import CityPage from './CityPage';
 
 const sections = [
+  { hash: '#about', label: 'Про мене' },
   { hash: '#tui', label: 'Туй' },
   { hash: '#metro-2033', label: 'Метро 2033' },
   { hash: '#diary', label: 'Щоденник' },
@@ -38,6 +40,7 @@ export default function AssignmentApp() {
           ))}
         </div>
       </nav>
+      {section.hash === '#about' && <AboutPage />}
       {section.hash === '#tui' && <CityPage />}
       {section.hash === '#metro-2033' && <BookPage />}
       <div hidden={section.hash !== '#diary'}>
