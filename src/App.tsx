@@ -5,6 +5,7 @@ import CourseProgress from './commponents/CourseProgress';
 import FocusTimer from './commponents/FocusTimer';
 import Header from './commponents/Header';
 import ProfileEditor from './commponents/ProfileEditor';
+import HomeworkCard, { type HomeworkCardProps } from './components/HomeworkCard';
 import LessonCard, { type LessonCardProps } from './components/LessonCard';
 import Section from './commponents/Section';
 
@@ -27,7 +28,22 @@ const lessons: LessonCardProps[] = [
   },
 ];
 
+const initialHomework: HomeworkCardProps[] = [
+  { title: 'Верстка сторінки профілю', course: 'Основи HTML та CSS', isCompleted: true, score: 95 },
+  { title: 'Пошук у масиві курсів', course: 'JavaScript Advanced', isCompleted: true },
+  { title: 'Створення компонента картки', course: 'React Frontend', isCompleted: false },
+];
+
 export default function App() {
+  const [homework, setHomework] = useState(initialHomework);
+
+  const submitHomework = (title: string) => {
+    setHomework((previous) =>
+      previous.map((assignment) =>
+        assignment.title === title ? { ...assignment, isCompleted: true } : assignment,
+      ),
+    );
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [profile, setProfile] = useState({
     name: 'Tymofii',
@@ -125,8 +141,12 @@ export default function App() {
           <FocusTimer />
         </div>
 
-        <Section title="Мої завдання">
-          <p>Тут будуть домашні завдання.</p>
+        <Section title="Мої домашки">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {homework.map((assignment) => (
+              <HomeworkCard key={assignment.title} {...assignment} onSubmit={submitHomework} />
+            ))}
+          </div>
         </Section>
         <Section title="Мої оцінки">
           <p>Тут будуть оцінки та відгуки викладачів.</p>
