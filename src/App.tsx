@@ -5,7 +5,27 @@ import CourseProgress from './commponents/CourseProgress';
 import FocusTimer from './commponents/FocusTimer';
 import Header from './commponents/Header';
 import ProfileEditor from './commponents/ProfileEditor';
+import LessonCard, { type LessonCardProps } from './components/LessonCard';
 import Section from './commponents/Section';
+
+const lessons: LessonCardProps[] = [
+  {
+    topic: 'Функціональні компоненти та JSX',
+    date: '08.12.2026 о 10:00',
+    isOnline: true,
+    zoomLink: 'https://zoom.us/j/12345678901',
+  },
+  {
+    topic: 'Пропси та умовний рендеринг',
+    date: '09.12.2026 о 12:00',
+    isOnline: false,
+  },
+  {
+    topic: 'Стан компонента та useState',
+    date: '10.12.2026 о 14:00',
+    isOnline: true,
+  },
+];
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -64,6 +84,15 @@ export default function App() {
             {profile.isOnline ? 'Вийти з онлайну' : 'Увійти в онлайн'}
           </button>
         </div>
+
+        <Section title="Розклад">
+          <h3 className="mb-3 text-lg font-semibold">Найближчі заняття</h3>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {lessons.map((lesson) => (
+              <LessonCard key={lesson.date} {...lesson} />
+            ))}
+          </div>
+        </Section>
 
         <Section title="Мої курси">
           <label htmlFor="course-search" className="mb-1 block">Пошук курсів</label>
