@@ -5,6 +5,7 @@ import CourseProgress from './commponents/CourseProgress';
 import FocusTimer from './commponents/FocusTimer';
 import Header from './commponents/Header';
 import ProfileEditor from './commponents/ProfileEditor';
+import CourseReview from './components/CourseReview';
 import HomeworkCard, { type HomeworkCardProps } from './components/HomeworkCard';
 import LessonCard, { type LessonCardProps } from './components/LessonCard';
 import Section from './commponents/Section';
@@ -150,6 +151,9 @@ export default function App() {
         </Section>
         <Section title="Мої оцінки">
           <p>Тут будуть оцінки та відгуки викладачів.</p>
+        </Section>
+        <Section title="Відгуки про курс">
+          <CourseReview />
         </Section>
       </main>
     </>
