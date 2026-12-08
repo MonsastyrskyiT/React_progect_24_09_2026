@@ -8,6 +8,7 @@ import ProfileEditor from './commponents/ProfileEditor';
 import CourseReview from './components/CourseReview';
 import HomeworkCard, { type HomeworkCardProps } from './components/HomeworkCard';
 import LessonCard, { type LessonCardProps } from './components/LessonCard';
+import StudyReminder from './components/StudyReminder';
 import Section from './commponents/Section';
 
 const lessons: LessonCardProps[] = [
@@ -154,6 +155,9 @@ export default function App() {
         </Section>
         <Section title="Відгуки про курс">
           <CourseReview />
+        </Section>
+        <Section title="Нагадування про навчання">
+          <StudyReminder />
         </Section>
       </main>
     </>
