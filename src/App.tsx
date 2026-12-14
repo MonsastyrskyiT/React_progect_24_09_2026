@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { courseDetailsData } from './Data/courses';
 import CourseCard from './commponents/CourseCard';
 import CourseProgress from './commponents/CourseProgress';
@@ -8,6 +8,7 @@ import ProfileEditor from './commponents/ProfileEditor';
 import CourseReview from './components/CourseReview';
 import HomeworkCard, { type HomeworkCardProps } from './components/HomeworkCard';
 import LessonCard, { type LessonCardProps } from './components/LessonCard';
+import StudyLogs, { type StudyLogsHandle } from './components/StudyLogs';
 import StudyReminder from './components/StudyReminder';
 import Section from './commponents/Section';
 
@@ -37,6 +38,7 @@ const initialHomework: HomeworkCardProps[] = [
 ];
 
 export default function App() {
+  const studyLogsRef = useRef<StudyLogsHandle>(null);
   const [homework, setHomework] = useState(initialHomework);
 
   const submitHomework = (title: string) => {
@@ -63,6 +65,16 @@ export default function App() {
   );
 
   const toggleModule = (courseId: string, moduleName: string) => {
+    const course = courses.find((item) => item.id === courseId);
+    if (!course) return;
+
+    const lessonIndex = course.modules.findIndex((module) => module.name === moduleName);
+    if (lessonIndex === -1) return;
+
+    if (!course.modules[lessonIndex].isCompleted) {
+      studyLogsRef.current?.addLog(course.title, lessonIndex + 1);
+    }
+
     setCourses((previousCourses) =>
       previousCourses.map((course) =>
         course.id === courseId
@@ -158,6 +170,9 @@ export default function App() {
         </Section>
         <Section title="Нагадування про навчання">
           <StudyReminder />
+        </Section>
+        <Section title="Історія активності">
+          <StudyLogs ref={studyLogsRef} />
         </Section>
       </main>
     </>
